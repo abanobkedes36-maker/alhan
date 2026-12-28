@@ -1,6 +1,6 @@
 /* ألحان الكنيسة — خدمة العمل بدون نت للنصوص والواجهة.
    الفيديو مش بيتخزن هنا خالص: أي طلب لموقع تاني بيروح للنت مباشرة. */
-const CACHE = 'hymnapp-v1';
+const CACHE = 'hymnapp-v2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
