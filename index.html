@@ -202,6 +202,16 @@ select.reps{
 .pieces.test .lrc{display:none}
 .pieces.test .reveal{display:inline-flex;align-items:center}
 .pieces.test .piece.revealed .lrc{display:block}
+
+/* اختيار المعلم */
+.teachers{display:flex;gap:8px;align-items:center;overflow-x:auto;margin:12px 0 0;padding-bottom:2px;scrollbar-width:none}
+.teachers::-webkit-scrollbar{display:none}
+.tlabel{color:var(--muted);font-size:.76rem;flex:0 0 auto}
+.tchip{flex:0 0 auto;min-height:38px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--text);font-family:inherit;font-size:.86rem;cursor:pointer}
+.tchip.on{background:var(--gold);border-color:var(--gold);color:#20180a;font-weight:700}
+.vid{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Menlo,monospace;font-size:.74rem;color:#cfd8e0}
+.piece.unavail{opacity:.6}
+.piece.unavail .playbtn{border-style:dashed;color:var(--muted);background:transparent}
 </style>
 </head>
 <body>
@@ -218,10 +228,13 @@ select.reps{
      section   general | nativity | resurrection
      ar        الاسم بالعربي (اللي يظهر في الكروت)
      coptic    الاسم بالقبطي (سيبه فاضي لو مش معروف)
-     videoId   معرّف فيديو يوتيوب بتاع اللحن كله (مثال: jmBZ5sSSIuo)
-     pieces    القطع: كل قطعة { title, coptic, start, text }
-               start = ثانية البداية في الفيديو
-               لو القطعة ليها فيديو مختلف: ضيف videoId جوه القطعة نفسها
+     note      سطر توضيحي تحت المشغل (اختياري)
+     source    مصدر الاسم والكلمات (اختياري)
+     pieces    القطع: كل قطعة { title, coptic, text, sources }
+               sources = مصدر أو أكتر لنفس القطعة:
+                 { teacher: اسم المعلم, videoId: فيديو يوتيوب, start: ثانية البداية, channel, label }
+               أول معلم في أول قطعة هو الافتراضي في الصفحة.
+               لو قطعة مفيهاش مصدر للمعلم المختار، بتظهر "مش متاح" ومش بتكسر الصفحة.
    ===================================================================== */
 const APP_DATA = {
   sections: [
@@ -232,64 +245,92 @@ const APP_DATA = {
 
   hymns: [
     /* ---------------- القسم العام: القايمة اللي الأستاذ كتبها ---------------- */
-    { id: 'afrik-athfih',   section: 'general', ar: 'افريك اثفيه',          coptic: '', videoId: '', pieces: [] },
-    { id: 'foul-eivol',     section: 'general', ar: 'فول ايفول',            coptic: '', videoId: '', pieces: [] },
-    { id: 'pi-abnifma',     section: 'general', ar: 'بي ابنيفما',           coptic: '', videoId: '', pieces: [] },
-    { id: 'enti-genesis',   section: 'general', ar: 'انتي جينيسيس',         coptic: '', videoId: '', pieces: [] },
-    { id: 'abraxis-hazaini',section: 'general', ar: 'الابراكسيس الحزايني',  coptic: '', videoId: '', pieces: [] },
-    { id: 'el-ibn-el-wahid',section: 'general', ar: 'الابن الوحيد',         coptic: '', videoId: '', pieces: [] },
-    { id: 'toti-roni',      section: 'general', ar: 'توتي روني',            coptic: '', videoId: '', pieces: [] },
-    { id: 'kibierto',       section: 'general', ar: 'كيبيرتو',              coptic: '', videoId: '', pieces: [] },
-    { id: 'pi-ouwini',      section: 'general', ar: 'بي اوويني',            coptic: '', videoId: '', pieces: [] },
-    { id: 'ana-el-saghir',  section: 'general', ar: 'انا الصغير',           coptic: '', videoId: '', pieces: [] },
-    { id: 'arba3-el-qudous',section: 'general', ar: 'ارباع القدوس',         coptic: '', videoId: '', pieces: [] },
+    { id: 'afrik-athfih',   section: 'general', ar: 'افريك اثفيه',          coptic: '', pieces: [] },
+    { id: 'foul-eivol',     section: 'general', ar: 'فول ايفول',            coptic: '', pieces: [] },
+    { id: 'pi-abnifma',     section: 'general', ar: 'بي ابنيفما',           coptic: '', pieces: [] },
+    { id: 'enti-genesis',   section: 'general', ar: 'انتي جينيسيس',         coptic: '', pieces: [] },
+    { id: 'abraxis-hazaini',section: 'general', ar: 'الابراكسيس الحزايني',  coptic: '', pieces: [] },
+    { id: 'el-ibn-el-wahid',section: 'general', ar: 'الابن الوحيد',         coptic: '', pieces: [] },
+    { id: 'toti-roni',      section: 'general', ar: 'توتي روني',            coptic: '', pieces: [] },
+    { id: 'kibierto',       section: 'general', ar: 'كيبيرتو',              coptic: '', pieces: [] },
+    { id: 'pi-ouwini',      section: 'general', ar: 'بي اوويني',            coptic: '', pieces: [] },
+    { id: 'ana-el-saghir',  section: 'general', ar: 'انا الصغير',           coptic: '', pieces: [] },
+    { id: 'arba3-el-qudous',section: 'general', ar: 'ارباع القدوس',         coptic: '', pieces: [] },
 
-    /* ---------------- قسم الميلاد: لحن واحد مبني بالكامل للتجربة ---------------- */
+    /* ---------------- قسم الميلاد: لحن واحد مبني بالكامل، بمعلمين ---------------- */
     {
       id: 'kiahk-dox-1',
       section: 'nativity',
       ar: 'ذكصولوجية كيهك الأولى — كي غار ايشان',
       coptic: 'ⲕⲉ ⲅⲁⲣ ⲁⲓϣⲁⲛ ⲥⲁϫⲓ ⲉⲑⲃⲏⲧⲓ',
-      videoId: 'jmBZ5sSSIuo',
-      videoTitle: 'ذكصولوجية شهر كيهك الاولي ke ghar aishan - كي غار ايشان تعليمي - مع بولا منير',
-      channel: 'Bola Mounir',
-      videoLength: '29:15',
+      note: 'توقيتات القطع مأخوذة من نص الفيديو نفسه على يوتيوب، لكل معلم على حدة.',
       source: {
-        video: 'قناة Bola Mounir على يوتيوب — «ذكصولوجية كيهك الأولى ke ghar aishan»، 9 ديسمبر 2026، مدته 29:15.',
         coptic: 'القبطي مكتوب من عنوان الفيديو ومن نطق الشرح، مش من كتاب — كتابك هو المرجع في الهجاء، وأي تصحيح يتحط في APP_DATA.'
       },
-      note: 'توقيتات القطع مأخوذة من نص الفيديو نفسه على يوتيوب: كل ربع بيبدأ عند الوقت المكتوب، وآخر قطعة هي الزكسولوجية كاملة من غير شرح.',
       pieces: [
-        { title: 'الربع الأول — كي غار ايشان ساجي إثفيتي', coptic: 'ⲕⲉ ⲅⲁⲣ ⲁⲓϣⲁⲛ ⲥⲁϫⲓ ⲉⲑⲃⲏⲧⲓ', start: 52,   text: '' },
-        { title: 'الربع الثاني — جوندس غار تيناشيني',        coptic: '', start: 199,  text: '' },
-        { title: 'الربع الثالث — جي افنوتي اوهي',            coptic: '', start: 329,  text: '' },
-        { title: 'الربع الرابع — اتفيليودا تي بارثينوس',     coptic: '', start: 525,  text: '' },
-        { title: 'الربع الخامس — ايفولغار هيتين تيفوني',     coptic: '', start: 657,  text: '' },
-        { title: 'الربع السادس — شيرينافول هيتانفنوتي',      coptic: '', start: 781,  text: '' },
-        { title: 'الربع السابع — انجيلوس اثواب غبرييل',      coptic: '', start: 904,  text: '' },
-        { title: 'الربع الثامن — جي امبير ماريا',            coptic: '', start: 1035, text: '' },
-        { title: 'الربع الأخير — افنوتي امبيرونوس',          coptic: '', start: 1327, text: '' },
-        { title: 'الزكسولوجية كاملة (مراجعة)',                coptic: '', start: 1488, text: '' }
+        { title: 'الربع الأول — كي غار ايشان ساجي إثفيتي', coptic: 'ⲕⲉ ⲅⲁⲣ ⲁⲓϣⲁⲛ ⲥⲁϫⲓ ⲉⲑⲃⲏⲧⲓ', text: '', sources: [
+          { teacher: 'بولا منير', videoId: 'jmBZ5sSSIuo', start: 52, channel: 'Bola Mounir', label: 'شرح تعليمي' },
+          { teacher: 'إبراهيم عياد', videoId: '4h3mRmi_qF4', start: 0, channel: 'Ⲛⲓϣⲏⲣⲓ ⲛⲧⲉ ⲡⲓⲟⲩⲱⲓⲛⲓ', label: 'تسجيل' }
+        ] },
+        { title: 'الربع الثاني — جوندس غار تيناشيني', coptic: '', text: '', sources: [
+          { teacher: 'بولا منير', videoId: 'jmBZ5sSSIuo', start: 199, channel: 'Bola Mounir', label: 'شرح تعليمي' },
+          { teacher: 'إبراهيم عياد', videoId: '4h3mRmi_qF4', start: 20, channel: 'Ⲛⲓϣⲏⲣⲓ ⲛⲧⲉ ⲡⲓⲟⲩⲱⲓⲛⲓ', label: 'تسجيل' }
+        ] },
+        { title: 'الربع الثالث — جي افنوتي اوهي', coptic: '', text: '', sources: [
+          { teacher: 'بولا منير', videoId: 'jmBZ5sSSIuo', start: 329, channel: 'Bola Mounir', label: 'شرح تعليمي' },
+          { teacher: 'إبراهيم عياد', videoId: '4h3mRmi_qF4', start: 45, channel: 'Ⲛⲓϣⲏⲣⲓ ⲛⲧⲉ ⲡⲓⲟⲩⲱⲓⲛⲓ', label: 'تسجيل' }
+        ] },
+        { title: 'الربع الرابع — اتفيليودا تي بارثينوس', coptic: '', text: '', sources: [
+          { teacher: 'بولا منير', videoId: 'jmBZ5sSSIuo', start: 525, channel: 'Bola Mounir', label: 'شرح تعليمي' },
+          { teacher: 'إبراهيم عياد', videoId: '4h3mRmi_qF4', start: 76, channel: 'Ⲛⲓϣⲏⲣⲓ ⲛⲧⲉ ⲡⲓⲟⲩⲱⲓⲛⲓ', label: 'تسجيل' }
+        ] },
+        { title: 'الربع الخامس — ايفولغار هيتين تيفوني', coptic: '', text: '', sources: [
+          { teacher: 'بولا منير', videoId: 'jmBZ5sSSIuo', start: 657, channel: 'Bola Mounir', label: 'شرح تعليمي' },
+          { teacher: 'إبراهيم عياد', videoId: '4h3mRmi_qF4', start: 88, channel: 'Ⲛⲓϣⲏⲣⲓ ⲛⲧⲉ ⲡⲓⲟⲩⲱⲓⲛⲓ', label: 'تسجيل' }
+        ] },
+        { title: 'الربع السادس — شيرينافول هيتانفنوتي', coptic: '', text: '', sources: [
+          { teacher: 'بولا منير', videoId: 'jmBZ5sSSIuo', start: 781, channel: 'Bola Mounir', label: 'شرح تعليمي' },
+          { teacher: 'إبراهيم عياد', videoId: '4h3mRmi_qF4', start: 125, channel: 'Ⲛⲓϣⲏⲣⲓ ⲛⲧⲉ ⲡⲓⲟⲩⲱⲓⲛⲓ', label: 'تسجيل' }
+        ] },
+        { title: 'الربع السابع — انجيلوس اثواب غبرييل', coptic: '', text: '', sources: [
+          { teacher: 'بولا منير', videoId: 'jmBZ5sSSIuo', start: 904, channel: 'Bola Mounir', label: 'شرح تعليمي' },
+          { teacher: 'إبراهيم عياد', videoId: '4h3mRmi_qF4', start: 149, channel: 'Ⲛⲓϣⲏⲣⲓ ⲛⲧⲉ ⲡⲓⲟⲩⲱⲓⲛⲓ', label: 'تسجيل' }
+        ] },
+        { title: 'الربع الثامن — جي امبير ماريا', coptic: '', text: '', sources: [
+          { teacher: 'بولا منير', videoId: 'jmBZ5sSSIuo', start: 1035, channel: 'Bola Mounir', label: 'شرح تعليمي' },
+          { teacher: 'إبراهيم عياد', videoId: '4h3mRmi_qF4', start: 169, channel: 'Ⲛⲓϣⲏⲣⲓ ⲛⲧⲉ ⲡⲓⲟⲩⲱⲓⲛⲓ', label: 'تسجيل' }
+        ] },
+        { title: 'الربع الأخير — افنوتي امبيرونوس', coptic: '', text: '', sources: [
+          { teacher: 'بولا منير', videoId: 'jmBZ5sSSIuo', start: 1327, channel: 'Bola Mounir', label: 'شرح تعليمي' },
+          { teacher: 'إبراهيم عياد', videoId: '4h3mRmi_qF4', start: 203, channel: 'Ⲛⲓϣⲏⲣⲓ ⲛⲧⲉ ⲡⲓⲟⲩⲱⲓⲛⲓ', label: 'تسجيل' }
+        ] },
+        { title: 'الزكسولوجية كاملة (مراجعة)', coptic: '', text: '', sources: [
+          { teacher: 'بولا منير', videoId: 'jmBZ5sSSIuo', start: 1488, channel: 'Bola Mounir', label: 'من غير شرح' },
+          { teacher: 'إبراهيم عياد', videoId: '4h3mRmi_qF4', start: 0, channel: 'Ⲛⲓϣⲏⲣⲓ ⲛⲧⲉ ⲡⲓⲟⲩⲱⲓⲛⲓ', label: 'تسجيل كامل' }
+        ] }
       ]
     }
   ]
 };
 /* =====================================================================
-   التطبيق: توجيه الصفحات + المشغل
+   التطبيق: توجيه الصفحات + اختيار المعلم + المشغل
    ===================================================================== */
 (function () {
   'use strict';
 
   var LS_DONE = 'hymnapp.done.v1';
   var LS_RATE = 'hymnapp.rate.v1';
+  var LS_TEACHER = 'hymnapp.teacher.v1';
 
-  var done = {};
+  var done = {}, teacherSel = {};
   try { done = JSON.parse(localStorage.getItem(LS_DONE) || '{}') || {}; } catch (e) { done = {}; }
-
+  try { teacherSel = JSON.parse(localStorage.getItem(LS_TEACHER) || '{}') || {}; } catch (e) { teacherSel = {}; }
   var rate = parseFloat(localStorage.getItem(LS_RATE) || '1') || 1;
+
   var player = null, playerReady = false, playerVideo = '';
-  var current = null;      // { hymn, idx, start, end, reps, played }
+  var current = null;      // { hymn, idx, teacher, videoId, start, end, title, reps, played, finished }
   var ticker = null;
+  var selTeacher = null;   // المعلم المختار في صفحة اللحن الحالية
 
   function $(s, r) { return (r || document).querySelector(s); }
   function el(tag, cls, txt) {
@@ -299,7 +340,7 @@ const APP_DATA = {
     return n;
   }
   function setBar(html) {
-    var n = document.querySelector('.player-bar .now');
+    var n = $('.player-bar .now');
     if (n) n.innerHTML = html;
   }
   function mmss(s) {
@@ -320,16 +361,46 @@ const APP_DATA = {
   }
   function savedDone(hymnId) { return done[hymnId] || (done[hymnId] = {}); }
 
+  /* مصدر أو أكتر لكل قطعة — وبيشتغل كمان مع البيانات القديمة (فيديو واحد للحن) */
+  function sourcesOf(p, h) {
+    if (p.sources && p.sources.length) return p.sources;
+    if (h.videoId) return [{ teacher: h.channel || 'يوتيوب', videoId: h.videoId, start: p.start || 0, channel: h.channel || '' }];
+    return [];
+  }
+  function teachersOf(h) {
+    var out = [];
+    (h.pieces || []).forEach(function (p) {
+      sourcesOf(p, h).forEach(function (s) {
+        if (s.teacher && out.indexOf(s.teacher) === -1) out.push(s.teacher);
+      });
+    });
+    return out;
+  }
+  function sourceFor(p, h, teacher) {
+    var ss = sourcesOf(p, h);
+    for (var i = 0; i < ss.length; i++) if (ss[i].teacher === teacher) return ss[i];
+    return null;
+  }
+  function firstSourceFor(h, teacher) {
+    var ps = h.pieces || [];
+    for (var i = 0; i < ps.length; i++) {
+      var s = sourceFor(ps[i], h, teacher);
+      if (s) return s;
+    }
+    return null;
+  }
+
   /* ---------------- أيقونة + مانيفست (تثبيت على الشاشة) ---------------- */
   var iconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">' +
     '<rect width="512" height="512" rx="96" fill="#0b0f14"/>' +
-    '<path d="M256 92v300M160 210h192" stroke="#d9a94a" stroke-width="34" stroke-linecap="round"/>' +
-    '<path d="M150 392h212" stroke="#4ea86b" stroke-width="26" stroke-linecap="round"/></svg>';
+    '<path d="M256 120v300M172 226h168" stroke="#d9a94a" stroke-width="34" stroke-linecap="round"/>' +
+    '<path d="M160 392h192" stroke="#4ea86b" stroke-width="24" stroke-linecap="round"/></svg>';
   var iconUri = 'data:image/svg+xml,' + encodeURIComponent(iconSvg);
 
   /* ---------------- الصفحة الرئيسية ---------------- */
   function renderHome() {
     var app = $('#app'), bar = $('#topbar');
+    selTeacher = null;
     bar.innerHTML = '<div class="inner"><div class="brand"><b>ألحان الكنيسة</b>' +
       '<span>' + APP_DATA.hymns.length + ' لحن في التطبيق</span></div></div>';
 
@@ -366,14 +437,12 @@ const APP_DATA = {
           var a = el('a', 'card');
           a.href = '#/hymn/' + h.id;
           a.appendChild(el('span', 'ar', h.ar));
-          if (h.coptic) {
-            var c = el('span', 'cop coptic', h.coptic);
-            a.appendChild(c);
-          }
+          if (h.coptic) a.appendChild(el('span', 'cop coptic', h.coptic));
           var meta = el('div', 'meta');
           if (h.pieces && h.pieces.length) {
             meta.appendChild(el('span', 'badge ok', h.pieces.length + ' قطعة'));
-            if (h.videoId) meta.appendChild(el('span', 'badge', 'فيديو جاهز'));
+            var ts = teachersOf(h);
+            if (ts.length) meta.appendChild(el('span', 'badge', ts.length === 1 ? ts[0] : ts.length + ' معلمين'));
           } else {
             meta.appendChild(el('span', 'badge wait', 'محتاج بيانات'));
           }
@@ -394,10 +463,7 @@ const APP_DATA = {
   /* ---------------- صفحة اللحن ---------------- */
   function sourceEl(h) {
     var src = el('div', 'source');
-    var sv = (h.source && h.source.video) ? h.source.video : 'الفيديو لسه مش متحدد — هيتضاف في APP_DATA. ';
-    var sc = (h.source && h.source.coptic) ? h.source.coptic :
-      'الاسم والكلمات بالقبطي محتاجة مراجعة من كتابك — كتابك هو المرجع في الهجاء، مش أي تفريغ من قناة.';
-    src.innerHTML = '<b>المصدر</b>' + sv + '<br>' + sc;
+    src.id = 'srcBlock';
     return src;
   }
 
@@ -405,6 +471,9 @@ const APP_DATA = {
     var h = hymnById(id), app = $('#app'), bar = $('#topbar');
     if (!h) { location.hash = '#/'; return; }
     var sec = sectionOf(h.section);
+    var teachers = teachersOf(h);
+    selTeacher = teacherSel[h.id] || teachers[0] || null;
+    window.__curHymn = h;
 
     bar.innerHTML = '';
     var inner = el('div', 'inner');
@@ -417,7 +486,6 @@ const APP_DATA = {
     bar.appendChild(inner);
 
     app.innerHTML = '';
-    window.__curHymn = h;
 
     var head = el('div', 'hymn-head');
     head.appendChild(el('h1', null, h.ar));
@@ -425,23 +493,40 @@ const APP_DATA = {
     var line = el('div', 'rowline');
     line.appendChild(el('span', 'badge', 'قسم ' + sec.name));
     if (h.pieces && h.pieces.length) line.appendChild(el('span', 'badge ok', h.pieces.length + ' قطعة'));
-    if (h.videoId) {
-      var lk = el('a', 'linkbtn', 'الفيديو على يوتيوب ↗');
-      lk.href = ytUrl(h.videoId, 0); lk.target = '_blank'; lk.rel = 'noopener';
-      line.appendChild(lk);
-    }
     head.appendChild(line);
     app.appendChild(head);
 
     if (!h.pieces || !h.pieces.length) {
       var e = el('div', 'empty');
       e.innerHTML = '<b>اللحن ده محتاج بيانات.</b><br>' +
-        'الاسم بالقبطي، ولينك فيديو بولا منير (أو إبراهيم عياد)، وتقسيم القطع بتوقيتاتها. ' +
+        'الاسم بالقبطي، ولينك فيديو المعلم (بولا منير أو إبراهيم عياد)، وتقسيم القطع بتوقيتاتها. ' +
         'كل ده بيتضاف في مصفوفة <b>APP_DATA</b> فوق في الملف، واللحن بيشتغل لوحده من غير أي كود تاني.';
       app.appendChild(e);
-      app.appendChild(sourceEl(h));
+      var src0 = sourceEl(h);
+      src0.innerHTML = '<b>المصدر</b>الفيديو لسه مش متحدد — هيتضاف في APP_DATA.<br>' +
+        ((h.source && h.source.coptic) ? h.source.coptic :
+          'الاسم والكلمات بالقبطي محتاجة مراجعة من كتابك — كتابك هو المرجع في الهجاء، مش أي تفريغ من قناة.');
+      app.appendChild(src0);
       if (h.note) app.appendChild(el('div', 'footnote', h.note));
       return;
+    }
+
+    /* اختيار المعلم */
+    if (teachers.length > 1) {
+      var trow = el('div', 'teachers');
+      trow.appendChild(el('span', 'tlabel', 'المعلم'));
+      teachers.forEach(function (t) {
+        var b = el('button', 'tchip', t);
+        b.dataset.t = t;
+        b.onclick = function () {
+          selTeacher = t;
+          teacherSel[h.id] = t;
+          localStorage.setItem(LS_TEACHER, JSON.stringify(teacherSel));
+          applyTeacher();
+        };
+        trow.appendChild(b);
+      });
+      app.appendChild(trow);
     }
 
     /* المشغل */
@@ -517,7 +602,7 @@ const APP_DATA = {
       var lrc = el('div', 'lrc');
       lrc.textContent = p.text || 'الكلمات لسه بتتراجع — اسمع القطعة من الفيديو.';
       txt.appendChild(lrc);
-      if (p.start != null) txt.appendChild(el('div', 'note', 'من ' + mmss(p.start) + ' في الفيديو'));
+      txt.appendChild(el('div', 'note', ''));
       top.appendChild(txt);
       box.appendChild(top);
 
@@ -560,11 +645,62 @@ const APP_DATA = {
     app.appendChild(pieces);
 
     var foot = el('div', 'footnote');
-    foot.textContent = 'الصوت من قناة ' + (h.channel || 'يوتيوب') + ' على يوتيوب — التطبيق بيشغل الفيديو الرسمي ' +
-      'من مكانه بالظبط، ومش بيحمل أو ينسخ أي تسجيل.';
+    foot.textContent = 'الصوت من يوتيوب — التطبيق بيشغل الفيديو الرسمي من مكانه بالظبط، ' +
+      'ومش بيحمل أو ينسخ أي تسجيل.';
     app.appendChild(foot);
 
-    initPlayer(h.videoId);
+    applyTeacher();
+    var first = firstSourceFor(h, selTeacher);
+    initPlayer(first ? first.videoId : null);
+  }
+
+  /* يظبط القطع والمصدر على المعلم المختار */
+  function applyTeacher() {
+    var h = window.__curHymn;
+    if (!h) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.tchip'), function (c) {
+      c.classList.toggle('on', c.dataset.t === selTeacher);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.piece'), function (box) {
+      var i = parseInt(box.dataset.idx, 10);
+      var p = h.pieces[i];
+      var s = sourceFor(p, h, selTeacher);
+      var play = box.querySelector('.playbtn');
+      var meta = box.querySelector('.note');
+      if (s) {
+        box.classList.remove('unavail');
+        play.disabled = false;
+        play.textContent = '▶ استمع';
+        meta.textContent = 'من ' + mmss(s.start) + ' · ' + s.teacher + (s.label ? ' · ' + s.label : '');
+      } else {
+        box.classList.add('unavail');
+        play.disabled = true;
+        play.textContent = 'مش متاح';
+        meta.textContent = 'مفيش تسجيل للحتة دي بصوت ' + selTeacher;
+      }
+    });
+    updateSource();
+    stopAll();
+  }
+
+  function updateSource() {
+    var h = window.__curHymn, box = document.getElementById('srcBlock');
+    if (!h || !box) return;
+    var s = firstSourceFor(h, selTeacher);
+    var html = '<b>المصدر</b>';
+    if (s) {
+      html += 'المعلم: ' + selTeacher + ' — يوتيوب <span class="vid">' + s.videoId + '</span>' +
+        (s.channel ? ' من قناة ' + s.channel : '') +
+        '<br><a href="' + ytUrl(s.videoId, 0) + '" target="_blank" rel="noopener">افتح الفيديو على يوتيوب ↗</a>';
+    } else {
+      html += 'مفيش فيديو لـ ' + selTeacher + ' على اللحن ده.';
+    }
+    if (current && current.teacher) {
+      html += '<br>بتسمع دلوقتي: ' + current.teacher + ' — ' + current.videoId + ' من ' + mmss(current.start);
+    }
+    html += '<br>' + ((h.source && h.source.coptic) ? h.source.coptic :
+      'الاسم والكلمات بالقبطي محتاجة مراجعة من كتابك — كتابك هو المرجع في الهجاء.');
+    box.innerHTML = html;
   }
 
   /* ---------------- المشغل ---------------- */
@@ -638,7 +774,7 @@ const APP_DATA = {
     var frame = document.querySelector('.player-frame');
     var h = window.__curHymn;
     if (!frame || !h) return;
-    var vid = (current && current.videoId) || h.videoId;
+    var vid = (current && current.videoId) || ((firstSourceFor(h, selTeacher) || {}).videoId);
     var start = (current && current.start) || 0;
     frame.classList.add('failed');
     frame.innerHTML = '';
@@ -649,67 +785,55 @@ const APP_DATA = {
     a.href = ytUrl(vid, start); a.target = '_blank'; a.rel = 'noopener';
     box.appendChild(a);
     frame.appendChild(box);
-    var nowEl = document.querySelector('.player-bar .now');
-    if (nowEl) nowEl.innerHTML = '<b>المشغل مقفول من يوتيوب' + (code ? ' (خطأ ' + code + ')' : '') + '</b>';
+    setBar('<b>المشغل مقفول من يوتيوب' + (code ? ' (خطأ ' + code + ')' : '') + '</b>');
   }
 
   function playPiece(h, idx) {
     var p = h.pieces[idx];
-    var videoId = p.videoId || h.videoId;
-    if (!videoId) { alert('اللحن ده لسه مفيهوش فيديو.'); return; }
+    var src = sourceFor(p, h, selTeacher);
+    if (!src) { setBar('<b>مفيش تسجيل للحتة دي بصوت ' + selTeacher + '</b>'); return; }
 
     var end = null;
     for (var j = idx + 1; j < h.pieces.length; j++) {
-      var nx = h.pieces[j];
-      if ((nx.videoId || h.videoId) === videoId) { end = nx.start; break; }
+      var nx = sourceFor(h.pieces[j], h, selTeacher);
+      if (nx && nx.videoId === src.videoId) { end = nx.start; break; }
     }
     var repsEl = document.querySelectorAll('.piece')[idx].querySelector('select.reps');
     current = {
-      hymn: h, idx: idx, videoId: videoId, start: p.start || 0, end: end, title: p.title, finished: false,
-      reps: repsEl ? parseInt(repsEl.value, 10) : 1, played: 0, total: (repsEl ? parseInt(repsEl.value, 10) : 1)
+      hymn: h, idx: idx, teacher: src.teacher, videoId: src.videoId,
+      start: src.start || 0, end: end, title: p.title, finished: false,
+      reps: repsEl ? parseInt(repsEl.value, 10) : 1, played: 0
     };
 
     Array.prototype.forEach.call(document.querySelectorAll('.piece'), function (b, i) {
       b.classList.toggle('playing', i === idx);
     });
-    var nowEl = $('.player-bar .now');
-    if (nowEl) nowEl.innerHTML = '<b>' + p.title + '</b>';
+    setBar('<b>' + p.title + '</b>');
+    updateSource();
 
-    var frame = $('.player-card');
-    if (frame && frame.getBoundingClientRect().top < 0) frame.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var card = $('.player-card');
+    if (card && card.getBoundingClientRect().top < 0) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
     function go() {
       try {
-        playerVideo = videoId;
-        player.loadVideoById({ videoId: videoId, startSeconds: current.start });
+        playerVideo = src.videoId;
+        player.loadVideoById({ videoId: src.videoId, startSeconds: current.start });
         player.setPlaybackRate(rate);
         player.playVideo();
       } catch (e) {
-        barMsg('مش عارف أشغل المشغل — ', ytUrl(videoId, current.start));
+        setBar('مش عارف أشغل المشغل — <a href="' + ytUrl(src.videoId, current.start) + '" target="_blank" rel="noopener">افتح على يوتيوب ↗</a>');
       }
     }
 
     if (playerReady && player && player.loadVideoById) go();
     else {
-      // المشغل لسه بيحمّل — نستنى لحد ما يجهز
       window.__hymnAutoPlay = go;
-      barMsg('المشغل لسه بيجهز… ', ytUrl(videoId, current.start));
+      setBar('المشغل لسه بيجهز… <a href="' + ytUrl(src.videoId, current.start) + '" target="_blank" rel="noopener">افتح على يوتيوب ↗</a>');
       setTimeout(function () {
-        if (!playerReady) barMsg('المشغل مش شغال على النت الحالي — ', ytUrl(videoId, current.start));
+        if (!playerReady) setBar('المشغل مش شغال على النت الحالي — <a href="' + ytUrl(src.videoId, current.start) + '" target="_blank" rel="noopener">افتح الفيديو على يوتيوب ↗</a>');
       }, 6000);
     }
     startTicker();
-  }
-
-  function barMsg(text, url) {
-    var nowEl = $('.player-bar .now');
-    if (!nowEl) return;
-    nowEl.innerHTML = '';
-    nowEl.appendChild(document.createTextNode(text));
-    var a = document.createElement('a');
-    a.href = url; a.target = '_blank'; a.rel = 'noopener';
-    a.textContent = 'افتح الفيديو على يوتيوب ↗';
-    nowEl.appendChild(a);
   }
 
   function onEnded() {
@@ -733,7 +857,7 @@ const APP_DATA = {
       if (st !== 1) return;
       if (current.end != null && t >= current.end - 0.25) {
         onEnded();
-        if (current) {
+        if (current && !current.finished) {
           try { player.seekTo(current.start, true); } catch (e) {}
         }
       }
@@ -753,6 +877,7 @@ const APP_DATA = {
     try { if (playerReady) player.pauseVideo(); } catch (e) {}
     Array.prototype.forEach.call(document.querySelectorAll('.piece'), function (b) { b.classList.remove('playing'); });
     setBar('<b>جاهز للتشغيل</b>');
+    updateSource();
   }
 
   /* ---------------- التوجيه ---------------- */
