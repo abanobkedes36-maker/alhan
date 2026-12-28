@@ -212,6 +212,10 @@ select.reps{
 .vid{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Menlo,monospace;font-size:.74rem;color:#cfd8e0}
 .piece.unavail{opacity:.6}
 .piece.unavail .playbtn{border-style:dashed;color:var(--muted);background:transparent}
+
+.stage-head{display:flex;align-items:center;gap:8px;margin:16px 0 8px;color:var(--gold);font-size:.86rem;font-weight:700}
+.stage-head:after{content:'';flex:1;height:1px;background:var(--line)}
+.place{color:var(--muted);font-size:.82rem;line-height:1.7;margin:0 0 6px}
 </style>
 </head>
 <body>
@@ -239,7 +243,8 @@ select.reps{
 const APP_DATA = {
   sections: [
     { id: 'general',      name: 'عام',    hint: 'ألحان بتتقال طول السنة' },
-    { id: 'nativity',     name: 'ميلاد',  hint: 'كيهك والبرامون وعيد الميلاد' },
+    { id: 'nativity',     name: 'ميلاد',  hint: 'مردات الشعب في العيد بترتيب الخدمة',
+      stages: ['البرمون', 'عشية', 'باكر', 'القداس', 'كيهك'] },
     { id: 'resurrection', name: 'قيامة',  hint: 'ألحان عيد القيامة' }
   ],
 
@@ -261,6 +266,7 @@ const APP_DATA = {
     {
       id: 'kiahk-dox-1',
       section: 'nativity',
+      stage: 'كيهك',
       ar: 'ذكصولوجية كيهك الأولى — كي غار ايشان',
       coptic: 'ⲕⲉ ⲅⲁⲣ ⲁⲓϣⲁⲛ ⲥⲁϫⲓ ⲉⲑⲃⲏⲧⲓ',
       note: 'توقيتات القطع مأخوذة من نص الفيديو نفسه على يوتيوب، لكل معلم على حدة.',
@@ -309,6 +315,136 @@ const APP_DATA = {
           { teacher: 'إبراهيم عياد', videoId: '4h3mRmi_qF4', start: 0, channel: 'Ⲛⲓϣⲏⲣⲓ ⲛⲧⲉ ⲡⲓⲟⲩⲱⲓⲛⲓ', label: 'تسجيل كامل' }
         ] }
       ]
+    }
+,
+
+    /* ---------------- قداس عيد الميلاد: مردات الشعب ---------------- */
+    {
+      id: 'nat-mass-alleluia-lamb',
+      section: 'nativity',
+      stage: 'القداس',
+      ar: 'الليلويا الحمل (اللي القربان)',
+      coptic: 'Ⲁⲗ Ⲁⲗ Ⲁⲗ',
+      type: 'أليلويا',
+      place: 'عند تقديم الحمل واختياره في الأعياد السيدية الكبرى',
+      note: 'الحصة الأولى من خمس حصص. القطعة التانية هي اللحظة اللي بيقول فيها «اسمعك المحط كله» قبل ما يقسّمه.',
+      source: { coptic: 'القبطي من القائمة المجمّعة (ملخص طقوس الأنبا تكلا وكتيب ألحان عيد الميلاد بكنيسة مارجرجس بنزلة السمان) — محتاج مراجعة من كتابك.' },
+      pieces: [
+
+          { title: 'الشرح من أول الحصة', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'esckJUahwi8', start: 0, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'المحط كامل — أول مرة', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'esckJUahwi8', start: 66, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'المحط كامل — تاني مرة', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'esckJUahwi8', start: 1466, channel: 'Bola Mounir', label: 'شرح تعليمي' }] }
+        ]
+    },
+    {
+      id: 'nat-mass-spatir',
+      section: 'nativity',
+      stage: 'القداس',
+      ar: 'مرد اسباتير الكبير',
+      coptic: 'Ⲁⲙⲏⲛ Ⲓⲥⲡⲁⲧⲏⲣ ⲁⲅⲓⲟⲥ ⲓⲥ ⲓⲟⲥ ⲁⲅⲓⲟⲥ ⲛⲉⲙ ⲡⲓⲡⲛⲉⲩⲙⲁ ⲁⲅⲓⲟⲛ',
+      type: 'مرد شعب (الأمينات الكبيرة)',
+      place: 'عند تقديم الحمل في الأعياد السيدية',
+      note: 'الحصة الأولى من ثلاث. قطعة «المرد من أوله» هي اللي بيقول فيها «تعالوا نقول» ويبدأ من الأول.',
+      source: { coptic: 'القبطي من القائمة المجمّعة (ملخص طقوس الأنبا تكلا وكتيب ألحان عيد الميلاد بكنيسة مارجرجس بنزلة السمان) — محتاج مراجعة من كتابك.' },
+      pieces: [
+
+          { title: 'الشرح من أول الحصة', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: '1nxkox5iJ5U', start: 0, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'الثلاث آمينات — الأولى والتانية', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: '1nxkox5iJ5U', start: 85, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'المرد من أوله', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: '1nxkox5iJ5U', start: 1363, channel: 'Bola Mounir', label: 'شرح تعليمي' }] }
+        ]
+    },
+    {
+      id: 'nat-mass-catholicon',
+      section: 'nativity',
+      stage: 'القداس',
+      ar: 'مرد الكاثوليكون لعيد الميلاد',
+      coptic: 'Ⲭⲉⲣⲉ Ⲃⲏⲑⲗⲉⲉⲙ ⲧⲡⲟⲗⲓⲥ ⲛⲓⲡⲣⲟⲫⲏⲧⲏⲥ',
+      type: 'مرد كاثوليكون',
+      place: 'بعد قراءة الكاثوليكون في قداس الميلاد',
+      note: 'مفيش فيديو لبولا منير على المرد ده في القائمة، فالقطع فاضية لحد ما نلاقي تسجيل.',
+      source: { coptic: 'القبطي من القائمة المجمّعة (ملخص طقوس الأنبا تكلا وكتيب ألحان عيد الميلاد بكنيسة مارجرجس بنزلة السمان) — محتاج مراجعة من كتابك.' },
+      pieces: []
+    },
+    {
+      id: 'nat-mass-praxis',
+      section: 'nativity',
+      stage: 'القداس',
+      ar: 'مرد الإبركسيس الكبير لعيد الميلاد',
+      coptic: 'Ⲭⲉⲣⲉ Ⲃⲏⲑⲗⲉⲉⲙ',
+      type: 'مرد إبركسيس كبير',
+      place: 'بعد الكاثوليكون وقبل الإبركسيس، من عيد الميلاد إلى اليوم السابق لعيد الختان',
+      note: 'الحصة تعليمية للشيرات، وفي آخرها بيقول «افضلوا مردنا الابراكسيس لعيد الميلاد» ويقوله كامل.',
+      source: { coptic: 'القبطي من القائمة المجمّعة (ملخص طقوس الأنبا تكلا وكتيب ألحان عيد الميلاد بكنيسة مارجرجس بنزلة السمان) — محتاج مراجعة من كتابك.' },
+      pieces: [
+
+          { title: 'الشيرات واحد واحد', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'qLpz-nMj7r8', start: 17, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'المرد كامل', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'qLpz-nMj7r8', start: 704, channel: 'Bola Mounir', label: 'شرح تعليمي' }] }
+        ]
+    },
+    {
+      id: 'nat-mass-alleluia-fai-pe',
+      section: 'nativity',
+      stage: 'القداس',
+      ar: 'مرد الليلويا فاي بيه بي',
+      coptic: 'Ⲁⲗ Ⲫⲁⲓ ⲡⲉ ⲡⲓ',
+      type: 'مرد مزمور (أليلويا)',
+      place: 'بعد دورة الحمل وأوشية القرابين في القداس',
+      note: 'القطعة التانية عند «نقول من الأول الحتة دي كلها».',
+      source: { coptic: 'القبطي من القائمة المجمّعة (ملخص طقوس الأنبا تكلا وكتيب ألحان عيد الميلاد بكنيسة مارجرجس بنزلة السمان) — محتاج مراجعة من كتابك.' },
+      pieces: [
+
+          { title: 'الشرح من أول الحصة', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'MgOSq7e0pdI', start: 0, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'من الأول — المرد كامل', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'MgOSq7e0pdI', start: 591, channel: 'Bola Mounir', label: 'شرح تعليمي' }] }
+        ]
+    },
+    {
+      id: 'nat-mass-agios',
+      section: 'nativity',
+      stage: 'القداس',
+      ar: 'الأجيوس الفرايحي',
+      coptic: 'Ⲁⲅⲓⲟⲥ ⲟ ⲑⲉⲟⲥ ⲁⲅⲓⲟⲥ ⲓⲥⲭⲩⲣⲟⲥ ⲁⲅⲓⲟⲥ ⲁⲑⲁⲛⲁⲧⲟⲥ ⲟ ⲉⲕⲡⲁⲣⲑⲉⲛⲟⲩ ⲅⲉⲛⲛⲉⲑⲓⲥ',
+      type: 'مرد مستقل (تسبحة الثالوث)',
+      place: 'بعد المحير وقبل أوشية الإنجيل في قداس الميلاد',
+      note: 'الجزء الأول من اللحن. «من الأول للآخر» عند «تعرفوا تقولوا من الأول خالص».',
+      source: { coptic: 'القبطي من القائمة المجمّعة (ملخص طقوس الأنبا تكلا وكتيب ألحان عيد الميلاد بكنيسة مارجرجس بنزلة السمان) — محتاج مراجعة من كتابك.' },
+      pieces: [
+
+          { title: 'الشرح من أول الحصة', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: '2dyJ6ozKKCQ', start: 0, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'المحط الأول كامل', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: '2dyJ6ozKKCQ', start: 64, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'من الأول للآخر', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: '2dyJ6ozKKCQ', start: 1311, channel: 'Bola Mounir', label: 'شرح تعليمي' }] }
+        ]
+    },
+    {
+      id: 'nat-mass-gospel',
+      section: 'nativity',
+      stage: 'القداس',
+      ar: 'مرد إنجيل قداس الميلاد',
+      coptic: 'Ⲟⲩⲥⲧⲉⲣⲟⲩ ⲁϥϣⲁⲓ ϧⲉⲛ ⲛⲓⲙⲁⲛϣⲁⲓ',
+      type: 'مرد إنجيل',
+      place: 'بعد إنجيل القداس',
+      note: 'الفيديو مراجعة لمردات أناجيل العشية وباكر والقداس مع بعض؛ مرد القداس بيبدأ في الدقيقة 6:56.',
+      source: { coptic: 'القبطي من القائمة المجمّعة (ملخص طقوس الأنبا تكلا وكتيب ألحان عيد الميلاد بكنيسة مارجرجس بنزلة السمان) — محتاج مراجعة من كتابك.' },
+      pieces: [
+
+          { title: 'شرح مرد القداس', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'pbxGrxblcZI', start: 416, channel: 'Bola Mounir', label: 'مراجعة' }] },
+          { title: 'الربع الأول', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'pbxGrxblcZI', start: 452, channel: 'Bola Mounir', label: 'مراجعة' }] }
+        ]
+    },
+    {
+      id: 'nat-mass-distribution',
+      section: 'nativity',
+      stage: 'القداس',
+      ar: 'مرد التوزيع (اللي التوزيع الفرايحي)',
+      coptic: 'Ⲁⲗ Ⲁⲗ',
+      type: 'مرد توزيع',
+      place: 'التوزيع في آخر قداس الميلاد',
+      note: 'الحصة كاملة ساعة وسبع دقايق؛ قطعة «من الأول» عند «نقول من أول.. من الأول خالص».',
+      source: { coptic: 'القبطي من القائمة المجمّعة (ملخص طقوس الأنبا تكلا وكتيب ألحان عيد الميلاد بكنيسة مارجرجس بنزلة السمان) — محتاج مراجعة من كتابك.' },
+      pieces: [
+
+          { title: 'الشرح من أول الحصة', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'ZI-FRNRVJ8c', start: 0, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'من الأول — كامل', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'ZI-FRNRVJ8c', start: 2032, channel: 'Bola Mounir', label: 'شرح تعليمي' }] }
+        ]
     }
   ]
 };
@@ -431,24 +567,26 @@ const APP_DATA = {
         var e = el('div', 'empty');
         e.innerHTML = '<b>لسه فاضي.</b> ' + s.name + ' هيبدأ بعد ما قايمة بولا منير توصل.';
         sec.appendChild(e);
+      } else if (s.stages && s.stages.length) {
+        var used = {};
+        s.stages.forEach(function (st) {
+          var list = hymns.filter(function (h) { return h.stage === st; });
+          if (!list.length) return;
+          list.forEach(function (h) { used[h.id] = 1; });
+          sec.appendChild(el('div', 'stage-head', st));
+          var g = el('div', 'grid');
+          list.forEach(function (h) { g.appendChild(hymnCard(h)); });
+          sec.appendChild(g);
+        });
+        var rest = hymns.filter(function (h) { return !used[h.id]; });
+        if (rest.length) {
+          var g2 = el('div', 'grid');
+          rest.forEach(function (h) { g2.appendChild(hymnCard(h)); });
+          sec.appendChild(g2);
+        }
       } else {
         var grid = el('div', 'grid');
-        hymns.forEach(function (h) {
-          var a = el('a', 'card');
-          a.href = '#/hymn/' + h.id;
-          a.appendChild(el('span', 'ar', h.ar));
-          if (h.coptic) a.appendChild(el('span', 'cop coptic', h.coptic));
-          var meta = el('div', 'meta');
-          if (h.pieces && h.pieces.length) {
-            meta.appendChild(el('span', 'badge ok', h.pieces.length + ' قطعة'));
-            var ts = teachersOf(h);
-            if (ts.length) meta.appendChild(el('span', 'badge', ts.length === 1 ? ts[0] : ts.length + ' معلمين'));
-          } else {
-            meta.appendChild(el('span', 'badge wait', 'محتاج بيانات'));
-          }
-          a.appendChild(meta);
-          grid.appendChild(a);
-        });
+        hymns.forEach(function (h) { grid.appendChild(hymnCard(h)); });
         sec.appendChild(grid);
       }
       app.appendChild(sec);
@@ -458,6 +596,21 @@ const APP_DATA = {
     foot.innerHTML = 'الكلمات والأسماء بالقبطي لسه بتتراجع. الألحان اللي مكتوب عليها «محتاج بيانات» ' +
       'بتظهر عادي، وأول ما نضيف الفيديو والقطع بتشتغل لوحدها.';
     app.appendChild(foot);
+  }
+
+  function hymnCard(h) {
+    var a = el('a', 'card');
+    a.href = '#/hymn/' + h.id;
+    a.appendChild(el('span', 'ar', h.ar));
+    if (h.coptic) a.appendChild(el('span', 'cop coptic', h.coptic));
+    var meta = el('div', 'meta');
+    if (h.pieces && h.pieces.length) meta.appendChild(el('span', 'badge ok', h.pieces.length + ' قطعة'));
+    if (h.type) meta.appendChild(el('span', 'badge', h.type));
+    if (!(h.pieces && h.pieces.length)) meta.appendChild(el('span', 'badge wait', 'محتاج بيانات'));
+    var ts = teachersOf(h);
+    if (ts.length > 1) meta.appendChild(el('span', 'badge', ts.length + ' معلمين'));
+    a.appendChild(meta);
+    return a;
   }
 
   /* ---------------- صفحة اللحن ---------------- */
@@ -492,8 +645,10 @@ const APP_DATA = {
     if (h.coptic) head.appendChild(el('div', 'cop coptic', h.coptic));
     var line = el('div', 'rowline');
     line.appendChild(el('span', 'badge', 'قسم ' + sec.name));
+    if (h.type) line.appendChild(el('span', 'badge', h.type));
     if (h.pieces && h.pieces.length) line.appendChild(el('span', 'badge ok', h.pieces.length + ' قطعة'));
     head.appendChild(line);
+    if (h.place) head.appendChild(el('div', 'place', h.place));
     app.appendChild(head);
 
     if (!h.pieces || !h.pieces.length) {
@@ -894,9 +1049,7 @@ const APP_DATA = {
 </script>
 <script>
 if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').catch(function () {});
-  });
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
 }
 </script>
 </body>
