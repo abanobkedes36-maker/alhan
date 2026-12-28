@@ -249,18 +249,177 @@ const APP_DATA = {
   ],
 
   hymns: [
-    /* ---------------- القسم العام: القايمة اللي الأستاذ كتبها ---------------- */
-    { id: 'afrik-athfih',   section: 'general', ar: 'افريك اثفيه',          coptic: '', pieces: [] },
-    { id: 'foul-eivol',     section: 'general', ar: 'فول ايفول',            coptic: '', pieces: [] },
-    { id: 'pi-abnifma',     section: 'general', ar: 'بي ابنيفما',           coptic: '', pieces: [] },
-    { id: 'enti-genesis',   section: 'general', ar: 'انتي جينيسيس',         coptic: '', pieces: [] },
-    { id: 'abraxis-hazaini',section: 'general', ar: 'الابراكسيس الحزايني',  coptic: '', pieces: [] },
-    { id: 'el-ibn-el-wahid',section: 'general', ar: 'الابن الوحيد',         coptic: '', pieces: [] },
-    { id: 'toti-roni',      section: 'general', ar: 'توتي روني',            coptic: '', pieces: [] },
-    { id: 'kibierto',       section: 'general', ar: 'كيبيرتو',              coptic: '', pieces: [] },
-    { id: 'pi-ouwini',      section: 'general', ar: 'بي اوويني',            coptic: '', pieces: [] },
-    { id: 'ana-el-saghir',  section: 'general', ar: 'انا الصغير',           coptic: '', pieces: [] },
-    { id: 'arba3-el-qudous',section: 'general', ar: 'ارباع القدوس',         coptic: '', pieces: [] },
+    /* ---------------- القسم العام: الألحان الـ11 بفيديوهاتها ---------------- */
+    {
+      id: 'afrik-athfih',
+      section: 'general',
+      ar: 'افريك اثفيه',
+      coptic: 'Ⲁϥⲣⲉⲕ ⲧⲫⲉ',
+      type: 'لحن الصعود',
+      place: 'من أول عيد الصعود لحد اليوم اللي قبل عيد العنصرة',
+      note: 'الحصة تعليمية كاملة (1:13:39)؛ القطع هي المواضع اللي بيرجع فيها «من الأول» عشان تسمع الجزء اللي قبله كامل.',
+      source: { coptic: 'القبطي مأخوذ من أسماء الألحان على قناة بولا منير — محتاج مراجعة من كتابك، وكتابك هو المرجع.' },
+      pieces: [
+          { title: 'الشرح — المحط الأول', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'bFSJ1qjxJb8', start: 0, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'من الأول لحد هنا', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'bFSJ1qjxJb8', start: 734, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'الربع التاني — الهزات', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'bFSJ1qjxJb8', start: 1335, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'من الأول — الجزء الكبير', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'bFSJ1qjxJb8', start: 2858, channel: 'Bola Mounir', label: 'شرح تعليمي' }] }
+      ]
+    },
+    {
+      id: 'foul-eivol',
+      section: 'general',
+      ar: 'فول ايفول',
+      coptic: 'Ⲃⲱⲗ ⲉⲃⲟⲗ',
+      type: 'ذكصولوجية',
+      place: 'ذكصولوجية الأنبا أنطونيوس في رفع بخور عشية وباكر',
+      note: 'حصة واحدة (20:59)؛ القطع على أرباع اللحن زي ما بولا منير بيقسمها، وآخر قطعة الزكصولوجية كلها.',
+      source: { coptic: 'القبطي مأخوذ من أسماء الألحان على قناة بولا منير — محتاج مراجعة من كتابك، وكتابك هو المرجع.' },
+      pieces: [
+          { title: 'الشرح — ترتيب الذكصولوجيات', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'sdBLfbOBLqA', start: 0, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'الربع الثاني', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'sdBLfbOBLqA', start: 255, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'الربع الرابع', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'sdBLfbOBLqA', start: 760, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'الربع السادس', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'sdBLfbOBLqA', start: 882, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'الزكصولوجية كاملة', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'sdBLfbOBLqA', start: 1086, channel: 'Bola Mounir', label: 'شرح تعليمي' }] }
+      ]
+    },
+    {
+      id: 'pi-abnifma',
+      section: 'general',
+      ar: 'بي ابنيفما',
+      coptic: 'Ⲡⲓⲡⲛⲉⲩⲙⲁ',
+      type: 'لحن',
+      place: 'صلاة السجدة وقداس عيد حلول الروح القدس',
+      note: 'مفيش حصة تعليمية لبولا منير على اللحن ده، فالقِطَع تسجيلين كاملين من 0:00 (مش تسجيل تعليمي).',
+      source: { coptic: 'القبطي مأخوذ من أسماء الألحان على قناة بولا منير — محتاج مراجعة من كتابك، وكتابك هو المرجع.' },
+      pieces: [
+          { title: 'تسجيل — صلاة السجدة ٢٠٢٥', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'O_T_Ucodhz4', start: 0, channel: 'Bola Mounir', label: 'تسجيل' }] },
+          { title: 'تسجيل — قداس ٢٠٢١', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'VTyOkU9b1jo', start: 0, channel: 'Bola Mounir', label: 'تسجيل' }] }
+      ]
+    },
+    {
+      id: 'enti-genesis',
+      section: 'general',
+      ar: 'انتي جينيسيس',
+      coptic: 'Ⲉⲛⲧⲏⲅⲉⲛⲛⲏⲥⲓ',
+      type: 'قطعة يونانية',
+      place: 'عيد نياحة السيدة العذراء',
+      note: 'حصة تعليمية واحدة (42:46)؛ القطع على المحطات والرجوع من الأول.',
+      source: { coptic: 'القبطي مأخوذ من أسماء الألحان على قناة بولا منير — محتاج مراجعة من كتابك، وكتابك هو المرجع.' },
+      pieces: [
+          { title: 'الشرح والكلمات', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'whLfF8ta-1k', start: 0, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'من الأول', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'whLfF8ta-1k', start: 306, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'من الأول لحد هنا', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'whLfF8ta-1k', start: 742, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'المحط الثالث', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'whLfF8ta-1k', start: 1877, channel: 'Bola Mounir', label: 'شرح تعليمي' }] }
+      ]
+    },
+    {
+      id: 'abraxis-hazaini',
+      section: 'general',
+      ar: 'الابراكسيس الحزايني',
+      coptic: 'Ⲭⲉⲣⲉ ⲛⲉ Ⲙⲁⲣⲓⲁ',
+      type: 'مرد إبراكسيس كبير',
+      place: 'باكر خميس العهد — اللحن الحزايني',
+      note: 'أربع حصص تعليمية بالترتيب، وبعدهم مراجعة بالهزات. كل حصة في فيديو لوحدها فبتبدأ من 0:00.',
+      source: { coptic: 'القبطي مأخوذ من أسماء الألحان على قناة بولا منير — محتاج مراجعة من كتابك، وكتابك هو المرجع.' },
+      pieces: [
+          { title: 'الحصة الأولى', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'G-5HhhYX8gw', start: 0, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'الحصة الثانية', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'TPWutX3QT14', start: 0, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'الحصة الثالثة', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'RGr5J4NRQ5U', start: 0, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'الحصة الرابعة والأخيرة', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'gOpxRIQfzek', start: 0, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'مراجعة مع الهزات', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'GYifU5Au8Eg', start: 0, channel: 'Bola Mounir', label: 'مراجعة' }] }
+      ]
+    },
+    {
+      id: 'el-ibn-el-wahid',
+      section: 'general',
+      ar: 'الابن الوحيد',
+      coptic: 'Ⲟⲙⲟⲛⲟⲅⲉⲛⲏⲥ',
+      type: 'لحن',
+      place: 'اومونوجينيس في القداس',
+      note: 'مفيش حصة تعليمية في القايمة؛ تسجيل كامل ومراجعة، والاتنين من 0:00.',
+      source: { coptic: 'القبطي مأخوذ من أسماء الألحان على قناة بولا منير — محتاج مراجعة من كتابك، وكتابك هو المرجع.' },
+      pieces: [
+          { title: 'تسجيل بصوت بولا منير', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'ROqXsyCfDSY', start: 0, channel: '', label: 'تسجيل' }] },
+          { title: 'مراجعة', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'peOeCuHewAI', start: 0, channel: 'Bola Mounir', label: 'مراجعة' }] }
+      ]
+    },
+    {
+      id: 'toti-roni',
+      section: 'general',
+      ar: 'توتي روني',
+      coptic: 'Ⲧⲟⲧⲉ ⲣⲱⲛ',
+      type: 'ذكصولوجية أولى',
+      place: 'ذكصولوجية العذراء في عشية الميلاد وفي القيامة',
+      note: 'مراجعة للميلاد، وتسجيل ومراجعة للقيامة — كلهم من 0:00 لأن كل واحد فيديو لوحده.',
+      source: { coptic: 'القبطي مأخوذ من أسماء الألحان على قناة بولا منير — محتاج مراجعة من كتابك، وكتابك هو المرجع.' },
+      pieces: [
+          { title: 'مراجعة — الميلاد', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'DxY2Gw23lQE', start: 0, channel: 'Bola Mounir', label: 'مراجعة' }] },
+          { title: 'تسجيل — القيامة', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'Q4Iu9eo44UI', start: 0, channel: 'Bola Mounir', label: 'تسجيل' }] },
+          { title: 'مراجعة — القيامة', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'h-Q1QbVs5aQ', start: 0, channel: 'Bola Mounir', label: 'مراجعة' }] }
+      ]
+    },
+    {
+      id: 'kibierto',
+      section: 'general',
+      ar: 'كيبيرتو',
+      coptic: 'Ⲕⲉ ⲩⲡⲉⲣⲧⲟⲩ',
+      type: 'لحن أدريبي',
+      place: 'اللحن الأدريبي',
+      note: 'الحصة الأولى والحصة الخامسة (الربع الثالث المحير) وتسجيل أدريبي — كل واحد من 0:00.',
+      source: { coptic: 'القبطي مأخوذ من أسماء الألحان على قناة بولا منير — محتاج مراجعة من كتابك، وكتابك هو المرجع.' },
+      pieces: [
+          { title: 'الحصة الأولى', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'Xwt_BTyX4Yg', start: 0, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'الحصة الخامسة — الربع الثالث المحير', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'psBWD2D0f2w', start: 0, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'تسجيل — اللحن الأدريبي', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'RcPx7JXR9Xo', start: 0, channel: 'Bola Mounir', label: 'تسجيل' }] }
+      ]
+    },
+    {
+      id: 'pi-ouwini',
+      section: 'general',
+      ar: 'بي اوويني',
+      coptic: 'Ⲡⲓⲟⲩⲱⲓⲛⲓ',
+      type: 'الطريقة الأولى من السبع طرائق',
+      place: 'السبع طرائق — الطريقة الأولى',
+      note: 'حصة تعليمية واحدة (1:00:18) للطريقة الأولى؛ القطع على الرجوع من الأول.',
+      source: { coptic: 'القبطي مأخوذ من أسماء الألحان على قناة بولا منير — محتاج مراجعة من كتابك، وكتابك هو المرجع.' },
+      pieces: [
+          { title: 'الشرح — الطريقة الأولى', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: '8oa6FaQnEfY', start: 0, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'من الأول', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: '8oa6FaQnEfY', start: 334, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'من الأول خالص', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: '8oa6FaQnEfY', start: 827, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'الربع كله', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: '8oa6FaQnEfY', start: 1850, channel: 'Bola Mounir', label: 'شرح تعليمي' }] }
+      ]
+    },
+    {
+      id: 'ana-el-saghir',
+      section: 'general',
+      ar: 'انا الصغير',
+      coptic: 'Ⲁⲛⲟⲕ ⲡⲉ ⲡⲓⲕⲟⲩϫⲓ',
+      type: 'مزمور ١٥١',
+      place: 'المزمور ١٥١ — أنا الصغير في إخوتي',
+      note: 'مفيش حصة تعليمية في القايمة؛ مراجعتين كاملتين من 0:00.',
+      source: { coptic: 'القبطي مأخوذ من أسماء الألحان على قناة بولا منير — محتاج مراجعة من كتابك، وكتابك هو المرجع.' },
+      pieces: [
+          { title: 'مراجعة اللحن', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'rXFFjaDM2WE', start: 0, channel: 'Bola Mounir', label: 'مراجعة' }] },
+          { title: 'مراجعة المزمور قبطي وعربي', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'UAi1zUk7RDc', start: 0, channel: 'Bola Mounir', label: 'مراجعة' }] }
+      ]
+    },
+    {
+      id: 'arba3-el-qudous',
+      section: 'general',
+      ar: 'ارباع القدوس',
+      coptic: 'Ⲁⲅⲓⲟⲥ',
+      type: 'أجيوس',
+      place: 'قطعة الأجيوس في القداس، والحزايني في أسبوع الآلام، والفرايحي في الأعياد',
+      note: 'أربع تسجيلات مختلفة للأجيوس: شرح القطعة في القداس الباسيلي، وحصة الحزايني، ومراجعته، والفرايحي من قداس الميلاد — كلهم من 0:00.',
+      source: { coptic: 'القبطي مأخوذ من أسماء الألحان على قناة بولا منير — محتاج مراجعة من كتابك، وكتابك هو المرجع.' },
+      pieces: [
+          { title: 'القداس الباسيلي — القطعة كاملة', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'ea8MbLNXnc8', start: 0, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'الحزايني — الحصة الكاملة', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'LpSj9I5cy4M', start: 0, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'مراجعة الحزايني', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'Qnf1v_4okEY', start: 0, channel: 'Bola Mounir', label: 'مراجعة' }] },
+          { title: 'الفرايحي من قداس الميلاد', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'NSFQb714zB0', start: 0, channel: 'Bola Mounir', label: 'تسجيل' }] }
+      ]
+    },
 
     /* ---------------- قسم الميلاد: لحن واحد مبني بالكامل، بمعلمين ---------------- */
     {
@@ -693,6 +852,12 @@ const APP_DATA = {
     var n = $('.player-bar .now');
     if (n) n.innerHTML = html;
   }
+  function piecesLabel(n) {
+    if (n === 1) return 'قطعة واحدة';
+    if (n === 2) return 'قطعتين';
+    if (n <= 10) return n + ' قطع';
+    return n + ' قطعة';
+  }
   function mmss(s) {
     s = Math.max(0, Math.round(s));
     var m = Math.floor(s / 60), r = s % 60;
@@ -818,7 +983,7 @@ const APP_DATA = {
     a.appendChild(el('span', 'ar', h.ar));
     if (h.coptic) a.appendChild(el('span', 'cop coptic', h.coptic));
     var meta = el('div', 'meta');
-    if (h.pieces && h.pieces.length) meta.appendChild(el('span', 'badge ok', h.pieces.length + ' قطعة'));
+    if (h.pieces && h.pieces.length) meta.appendChild(el('span', 'badge ok', piecesLabel(h.pieces.length)));
     if (h.type) meta.appendChild(el('span', 'badge', h.type));
     if (!(h.pieces && h.pieces.length)) meta.appendChild(el('span', 'badge wait', 'محتاج بيانات'));
     var ts = teachersOf(h);
@@ -860,7 +1025,7 @@ const APP_DATA = {
     var line = el('div', 'rowline');
     line.appendChild(el('span', 'badge', 'قسم ' + sec.name));
     if (h.type) line.appendChild(el('span', 'badge', h.type));
-    if (h.pieces && h.pieces.length) line.appendChild(el('span', 'badge ok', h.pieces.length + ' قطعة'));
+    if (h.pieces && h.pieces.length) line.appendChild(el('span', 'badge ok', piecesLabel(h.pieces.length)));
     head.appendChild(line);
     if (h.place) head.appendChild(el('div', 'place', h.place));
     app.appendChild(head);
