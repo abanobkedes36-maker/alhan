@@ -245,7 +245,9 @@ const APP_DATA = {
     { id: 'general',      name: 'عام',    hint: 'ألحان بتتقال طول السنة' },
     { id: 'nativity',     name: 'ميلاد',  hint: 'مردات الشعب في العيد بترتيب الخدمة',
       stages: ['البرمون', 'عشية', 'باكر', 'القداس', 'كيهك'] },
-    { id: 'resurrection', name: 'قيامة',  hint: 'ألحان عيد القيامة' }
+    { id: 'resurrection', name: 'قيامة',  hint: 'مردات الشعب في عيد القيامة بترتيب الخدمة',
+      stages: ['ليلة العيد ودورة القيامة', 'عشية', 'باكر', 'القداس'],
+      stageNotes: { 'باكر': 'باكر القيامة مفيش ليه مردات لوحده: بيتقال فيه نفس مرد المزمور (رقم ٨) ونفس مرد الإنجيل (رقم ٩) اللي في العشية، وكمان مفيش مزامير باكر قبل رفع بخور العيد.' } }
   ],
 
   hymns: [
@@ -819,6 +821,235 @@ const APP_DATA = {
           { title: 'المراجعة كاملة', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: '3ahkStPIcGE', start: 0, channel: 'Bola Mounir', label: 'مراجعة' }] }
         ]
     }
+,
+
+    /* ---------------- عيد القيامة: مردات الشعب ---------------- */
+    {
+      id: 'res-night-christos-anesti-big',
+      section: 'resurrection',
+      stage: 'ليلة العيد ودورة القيامة',
+      ar: 'خريستوس آنستي الكبير',
+      coptic: 'Ⲭⲣⲓⲥⲧⲟⲥ Ⲁⲛⲉⲥⲧⲏ',
+      type: 'مرد مستقل',
+      place: 'تذكار القيامة — تُطفأ الأنوار ويُغلق الهيكل، فيبدأ الشماس ويجيبه الكاهن من الداخل',
+      note: 'حصة تعليمية كاملة (1:01:22)؛ القطع على المحطات والرجوع من الأول.',
+      source: { coptic: 'القبطي من القائمة المجمّعة (ملخص طقوس الأنبا تكلا وصفحات مدرسة الشمامسة ومكتبة ألحان كنيسة مارجرجس بنزلة السمان) — محتاج مراجعة من كتابك.' },
+      pieces: [
+          { title: 'الشرح — المحط الأول', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'ze6fzaLu2sA', start: 0, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'من الأول', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'ze6fzaLu2sA', start: 241, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'من الأول — بعد المحط الأول', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'ze6fzaLu2sA', start: 646, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'المحط كلهم', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'ze6fzaLu2sA', start: 1369, channel: 'Bola Mounir', label: 'شرح تعليمي' }] }
+        ]
+    },
+    {
+      id: 'res-night-christos-anesti-small',
+      section: 'resurrection',
+      stage: 'ليلة العيد ودورة القيامة',
+      ar: 'خريستوس آنستي الصغير',
+      coptic: 'Ⲭⲣⲓⲥⲧⲟⲥ Ⲁⲛⲉⲥⲧⲏ',
+      type: 'مرد مستقل',
+      place: 'مع الدورة وبعد التذكار',
+      note: 'مفيش حصة تعليمية منفصلة؛ القطعة تسجيل حي من قداس عيد القيامة ٢٠٢٦ (1:50) من أوله.',
+      source: { coptic: 'القبطي من القائمة المجمّعة (ملخص طقوس الأنبا تكلا وصفحات مدرسة الشمامسة ومكتبة ألحان كنيسة مارجرجس بنزلة السمان) — محتاج مراجعة من كتابك.' },
+      pieces: [
+          { title: 'تسجيل حي — قداس ٢٠٢٦', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'T8UfaG5Z5hM', start: 0, channel: 'Bola Mounir', label: 'تسجيل' }] }
+        ]
+    },
+    {
+      id: 'res-night-anastasis-dialogue',
+      section: 'resurrection',
+      stage: 'ليلة العيد ودورة القيامة',
+      ar: 'تمثيلية القيامة: افتحوا أيها الملوك أبوابكم',
+      coptic: 'Ⲁⲛⲁⲥⲧⲁⲥⲓⲥ',
+      type: 'مرد مستقل (حوار الشماس والكاهن)',
+      place: 'ختام التذكار، قبل قرع باب الهيكل وفتحه',
+      note: 'الحصة الأولى للتمثيلية (33:59)؛ القطع على مواضع «يلا نقولهم».',
+      source: { coptic: 'القبطي من القائمة المجمّعة (ملخص طقوس الأنبا تكلا وصفحات مدرسة الشمامسة ومكتبة ألحان كنيسة مارجرجس بنزلة السمان) — محتاج مراجعة من كتابك.' },
+      pieces: [
+          { title: 'الشرح من أول الحصة', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'CCtbV9mXqtw', start: 0, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'يلا نقولهم', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'CCtbV9mXqtw', start: 464, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'يلا نقول زي كريستو', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'CCtbV9mXqtw', start: 917, channel: 'Bola Mounir', label: 'شرح تعليمي' }] }
+        ]
+    },
+    {
+      id: 'res-night-gospel-greeting',
+      section: 'resurrection',
+      stage: 'ليلة العيد ودورة القيامة',
+      ar: 'نسجد لك أيها المسيح إلهنا ولقيامتك المحيية',
+      coptic: 'Ⲧⲉⲛⲟⲩⲱϣⲧ ⲙⲙⲟⲕ ⲱ Ⲡⲭⲥ ⲡⲉⲛⲛⲟⲩⲧⲉ ⲛⲉⲙ ⲧⲉⲕⲁⲛⲁⲥⲧⲁⲥⲓⲥ ϫⲉ ⲁⲕⲧⲱⲛⲕ ⲁⲕⲥⲱϯ ⲙⲙⲟⲛ',
+      type: 'مرد مستقل',
+      place: 'عقب الإنجيل في عشية وباكر وقداس القيامة، وفي اليد الأولى من دورة البخور أمام أيقونة القيامة',
+      note: 'مفيش فيديو للمرد ده من بولا منير ولا من إبراهيم عياد، فالقِطَع فاضية لحد ما نلاقي تسجيل.',
+      source: { coptic: 'القبطي من القائمة المجمّعة (ملخص طقوس الأنبا تكلا وصفحات مدرسة الشمامسة ومكتبة ألحان كنيسة مارجرجس بنزلة السمان) — محتاج مراجعة من كتابك.' },
+      pieces: []
+    },
+    {
+      id: 'res-night-pikhristos-aftonf',
+      section: 'resurrection',
+      stage: 'ليلة العيد ودورة القيامة',
+      ar: 'بيخريستوس افطونف (ختام الدورة)',
+      coptic: 'Ⲡⲓⲭⲣⲓⲥⲧⲟⲥ ⲁϥⲧⲱⲛϥ',
+      type: 'مرد مستقل',
+      place: 'ختام دورة القيامة',
+      note: 'الفيديو اللي في القائمة (XV4_EtbWfFy) بقى غير متاح على يوتيوب — الصفحة بتقول «هذا الفيديو غير متوفر بعد الآن» — فالقِطَع فاضية لحد ما نلاقي تسجيل شغال.',
+      source: { coptic: 'القبطي من القائمة المجمّعة (ملخص طقوس الأنبا تكلا وصفحات مدرسة الشمامسة ومكتبة ألحان كنيسة مارجرجس بنزلة السمان) — محتاج مراجعة من كتابك.' },
+      pieces: []
+    },
+    {
+      id: 'res-night-mahir',
+      section: 'resurrection',
+      stage: 'ليلة العيد ودورة القيامة',
+      ar: 'محير عيد القيامة',
+      coptic: 'Ⲡⲁϭⲟⲓⲥ',
+      type: 'مرد مزمور (محير)',
+      place: 'بعد الدورة وقبل الثلاث تقديسات',
+      note: 'حصة تعليمية (11:05)؛ القطع على أرباع المحير وآخرها المحير كله.',
+      source: { coptic: 'القبطي من القائمة المجمّعة (ملخص طقوس الأنبا تكلا وصفحات مدرسة الشمامسة ومكتبة ألحان كنيسة مارجرجس بنزلة السمان) — محتاج مراجعة من كتابك.' },
+      pieces: [
+          { title: 'الشرح من أول الحصة', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: '-q1oFA4KF8I', start: 0, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'الربع كله', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: '-q1oFA4KF8I', start: 177, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'الربع الأخير', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: '-q1oFA4KF8I', start: 288, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'المحير كله ونسجله', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: '-q1oFA4KF8I', start: 456, channel: 'Bola Mounir', label: 'شرح تعليمي' }] }
+        ]
+    },
+    {
+      id: 'res-night-agios',
+      section: 'resurrection',
+      stage: 'ليلة العيد ودورة القيامة',
+      ar: 'الأجيوس الفرايحي مع «أو آناستاسي اكتون نكرون»',
+      coptic: 'Ⲁⲅⲓⲟⲥ ⲟ ⲑⲉⲟⲥ ⲁⲅⲓⲟⲥ ⲓⲥⲭⲩⲣⲟⲥ ⲁⲅⲓⲟⲥ ⲁⲑⲁⲛⲁⲧⲟⲥ … ⲟⲩⲁⲛⲁⲥⲧⲁⲥⲓ ⲉⲕⲧⲱⲛ ⲁⲕⲱⲛ',
+      type: 'مرد مستقل',
+      place: 'الثلاث تقديسات بلحن الفرح بعد المحير، والرد خاص بالقيامة',
+      note: 'الجزء الأول والجزء الثاني من الحصة التعليمية، وبعدهم تسجيل من قداس القيامة ٢٠٢٦.',
+      source: { coptic: 'القبطي من القائمة المجمّعة (ملخص طقوس الأنبا تكلا وصفحات مدرسة الشمامسة ومكتبة ألحان كنيسة مارجرجس بنزلة السمان) — محتاج مراجعة من كتابك.' },
+      pieces: [
+          { title: 'الجزء الأول — المحط الأول', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: '2dyJ6ozKKCQ', start: 64, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'الجزء الأول — من الأول للآخر', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: '2dyJ6ozKKCQ', start: 1311, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'الجزء الثاني — من أول ما خدنا', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'jd5vigplfmM', start: 898, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'الجزء الثاني كامل', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'jd5vigplfmM', start: 2072, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'تسجيل — قداس القيامة ٢٠٢٦', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'cjuMLxihS4Y', start: 0, channel: 'Bola Mounir', label: 'تسجيل' }] }
+        ]
+    },
+    {
+      id: 'res-vespers-psalm-response',
+      section: 'resurrection',
+      stage: 'عشية',
+      ar: 'مرد المزمور لعيد القيامة',
+      coptic: 'Ⲁⲗ Ⲁⲗ',
+      type: 'مرد مزمور',
+      place: 'بعد طرح المزمور بلحن الفرح في عشية القيامة، وكذلك في باكر وقداس العيد',
+      note: 'حصة قصيرة (2:58) للرد نفسه، فالقطعة واحدة من أولها.',
+      source: { coptic: 'القبطي من القائمة المجمّعة (ملخص طقوس الأنبا تكلا وصفحات مدرسة الشمامسة ومكتبة ألحان كنيسة مارجرجس بنزلة السمان) — محتاج مراجعة من كتابك.' },
+      pieces: [
+          { title: 'الشرح والمرد كامل', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'tsX_GSSuWbQ', start: 0, channel: 'Bola Mounir', label: 'شرح تعليمي' }] }
+        ]
+    },
+    {
+      id: 'res-vespers-gospel-response',
+      section: 'resurrection',
+      stage: 'عشية',
+      ar: 'مرد إنجيل عشية وباكر عيد القيامة',
+      coptic: 'Ⲭⲟⲩⲁⲃ Ⲡϭⲟⲓⲥ ⲟⲩⲟϩ ⲕⲥⲙⲁⲣⲱⲟⲩⲧ ϫⲉ ⲁⲕϫⲓ ⲙⲕⲁϩ ⲟⲩⲟϩ ⲙⲡⲉⲕϭⲱⲛⲧ ⲁⲕⲧⲱⲛⲕ ⲉⲃⲟⲗ',
+      type: 'مرد إنجيل',
+      place: 'بعد الإنجيل في عشية وباكر العيد — نفس المرد في الاثنين',
+      note: 'مفيش تسجيل لبولا منير على المرد ده؛ القطعة تسجيل المعلم إبراهيم عياد من قناة Alleluia (1:14) من أوله.',
+      source: { coptic: 'القبطي من القائمة المجمّعة (ملخص طقوس الأنبا تكلا وصفحات مدرسة الشمامسة ومكتبة ألحان كنيسة مارجرجس بنزلة السمان) — محتاج مراجعة من كتابك.' },
+      pieces: [
+          { title: 'تسجيل — إبراهيم عياد', coptic: '', text: '', sources: [{ teacher: 'إبراهيم عياد', videoId: 'Ozkbc5rOlTY', start: 0, channel: 'Alleluia', label: 'تسجيل' }] }
+        ]
+    },
+    {
+      id: 'res-mass-alleluia-lamb',
+      section: 'resurrection',
+      stage: 'القداس',
+      ar: 'اللي القربان (الليلويا الحمل)',
+      coptic: 'Ⲁⲗ Ⲁⲗ Ⲁⲗ',
+      type: 'مرد مستقل (أليلويا)',
+      place: 'عند تقديم الحمل في قداس العيد',
+      note: 'نفس الحصة التعليمية بتاعة الليلويا الحمل (الحصة الأولى من خمس) وزوّدنا عليها تسجيل من قداس القيامة ٢٠٢٥.',
+      source: { coptic: 'القبطي من القائمة المجمّعة (ملخص طقوس الأنبا تكلا وصفحات مدرسة الشمامسة ومكتبة ألحان كنيسة مارجرجس بنزلة السمان) — محتاج مراجعة من كتابك.' },
+      pieces: [
+          { title: 'الشرح من أول الحصة', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'esckJUahwi8', start: 0, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'المحط كامل — أول مرة', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'esckJUahwi8', start: 66, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'المحط كامل — تاني مرة', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'esckJUahwi8', start: 1466, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'تسجيل — قداس القيامة ٢٠٢٥', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'wJ4dJsTGE44', start: 0, channel: 'Bola Mounir', label: 'تسجيل' }] }
+        ]
+    },
+    {
+      id: 'res-mass-alleluia-fai-pe',
+      section: 'resurrection',
+      stage: 'القداس',
+      ar: 'الليلويا فاي بيه بي',
+      coptic: 'Ⲁⲗ Ⲫⲁⲓ ⲡⲉ ⲡⲓ',
+      type: 'مرد مزمور (أليلويا)',
+      place: 'بعد تقديم الحمل وأوشية القرابين في القداس',
+      note: 'نفس الحصة التعليمية (30:19)؛ القطعة التانية عند «نقول من الأول الحتة دي كلها».',
+      source: { coptic: 'القبطي من القائمة المجمّعة (ملخص طقوس الأنبا تكلا وصفحات مدرسة الشمامسة ومكتبة ألحان كنيسة مارجرجس بنزلة السمان) — محتاج مراجعة من كتابك.' },
+      pieces: [
+          { title: 'الشرح من أول الحصة', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'MgOSq7e0pdI', start: 0, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'من الأول — المرد كامل', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'MgOSq7e0pdI', start: 591, channel: 'Bola Mounir', label: 'شرح تعليمي' }] }
+        ]
+    },
+    {
+      id: 'res-mass-praxis',
+      section: 'resurrection',
+      stage: 'القداس',
+      ar: 'مرد الإبركسيس لعيد القيامة',
+      coptic: 'Ⲭⲉⲣⲉ ⲧⲉϥⲁⲛⲁⲥⲧⲁⲥⲓⲥ',
+      type: 'مرد إبركسيس',
+      place: 'بعد قراءة الإبركسيس في قداس العيد (ويُقال بالصيغة الكبيرة)',
+      note: 'حصة تعليمية (7:49) وفي آخرها بيقوله كله ويسجله، ومعاها تسجيل كبير من قداس القيامة ٢٠٢٥.',
+      source: { coptic: 'القبطي من القائمة المجمّعة (ملخص طقوس الأنبا تكلا وصفحات مدرسة الشمامسة ومكتبة ألحان كنيسة مارجرجس بنزلة السمان) — محتاج مراجعة من كتابك.' },
+      pieces: [
+          { title: 'الشرح من أول الحصة', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'bwlCpV8FTAI', start: 0, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'المرد كله ونسجله', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'bwlCpV8FTAI', start: 299, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'تسجيل كبير — قداس ٢٠٢٥', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'eJ-kaLPYNPc', start: 0, channel: 'Bola Mounir', label: 'تسجيل' }] }
+        ]
+    },
+    {
+      id: 'res-mass-gospel',
+      section: 'resurrection',
+      stage: 'القداس',
+      ar: 'مرد إنجيل قداس عيد القيامة',
+      coptic: 'Ⲗⲟⲓⲡⲟⲛ ⲁⲩⲕⲁⲩ ϧⲉⲛ ⲡⲓⲙⲁϩⲁⲩ ⲕⲁⲧⲁ ⲛⲓⲥⲙⲏ ⲙⲡⲣⲟⲫⲏⲧⲓⲕⲟⲛ',
+      type: 'مرد إنجيل',
+      place: 'بعد إنجيل القداس',
+      note: 'مفيش تسجيل لبولا منير على المرد ده؛ القطعة تسجيل خورس الكلية الإكليريكية بقيادة إبراهيم عياد من قناة Alleluia (8:24) من أوله.',
+      source: { coptic: 'القبطي من القائمة المجمّعة (ملخص طقوس الأنبا تكلا وصفحات مدرسة الشمامسة ومكتبة ألحان كنيسة مارجرجس بنزلة السمان) — محتاج مراجعة من كتابك.' },
+      pieces: [
+          { title: 'تسجيل — إبراهيم عياد', coptic: '', text: '', sources: [{ teacher: 'إبراهيم عياد', videoId: 'degRUB1oMyM', start: 0, channel: 'Alleluia', label: 'تسجيل' }] }
+        ]
+    },
+    {
+      id: 'res-mass-distribution',
+      section: 'resurrection',
+      stage: 'القداس',
+      ar: 'مرد التوزيع',
+      coptic: 'Ⲁⲗ Ⲁⲗ',
+      type: 'مرد توزيع',
+      place: 'التوزيع في آخر قداس العيد',
+      note: 'نفس الحصة الطويلة (1:07:36)؛ ومعاها مراجعة قصيرة (13:22).',
+      source: { coptic: 'القبطي من القائمة المجمّعة (ملخص طقوس الأنبا تكلا وصفحات مدرسة الشمامسة ومكتبة ألحان كنيسة مارجرجس بنزلة السمان) — محتاج مراجعة من كتابك.' },
+      pieces: [
+          { title: 'الشرح من أول الحصة', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'ZI-FRNRVJ8c', start: 0, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'من الأول — كامل', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'ZI-FRNRVJ8c', start: 2032, channel: 'Bola Mounir', label: 'شرح تعليمي' }] },
+          { title: 'مراجعة قصيرة', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'kd6uJDk4KzY', start: 0, channel: 'Bola Mounir', label: 'مراجعة' }] }
+        ]
+    },
+    {
+      id: 'res-mass-closing',
+      section: 'resurrection',
+      stage: 'القداس',
+      ar: 'ختام الصلوات (من عيد القيامة لليوم ٣٩ من الخمسين)',
+      coptic: '',
+      type: 'مرد مستقل (ختام)',
+      place: 'ختام عشية وباكر وقداس العيد',
+      note: 'تسجيل صوتي قصير (1:19) من غير حصة تعليمية، فالقطعة واحدة من أوله.',
+      source: { coptic: 'القبطي من القائمة المجمّعة (ملخص طقوس الأنبا تكلا وصفحات مدرسة الشمامسة ومكتبة ألحان كنيسة مارجرجس بنزلة السمان) — محتاج مراجعة من كتابك.' },
+      pieces: [
+          { title: 'تسجيل', coptic: '', text: '', sources: [{ teacher: 'بولا منير', videoId: 'iOzhGj_IraY', start: 0, channel: 'Bola Mounir', label: 'تسجيل' }] }
+        ]
+    }
   ]
 };
 /* =====================================================================
@@ -950,7 +1181,15 @@ const APP_DATA = {
         var used = {};
         s.stages.forEach(function (st) {
           var list = hymns.filter(function (h) { return h.stage === st; });
-          if (!list.length) return;
+          if (!list.length) {
+            if (s.stageNotes && s.stageNotes[st]) {
+              sec.appendChild(el('div', 'stage-head', st));
+              var nb = el('div', 'empty');
+              nb.innerHTML = s.stageNotes[st];
+              sec.appendChild(nb);
+            }
+            return;
+          }
           list.forEach(function (h) { used[h.id] = 1; });
           sec.appendChild(el('div', 'stage-head', st));
           var g = el('div', 'grid');
